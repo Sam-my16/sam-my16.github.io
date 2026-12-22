@@ -232,6 +232,10 @@ h1 {
 .map a:is(:hover, :focus-visible) {
   color: var(--amber);
 }
+/* El número se ilumina junto con el nombre. */
+.map a:is(:hover, :focus-visible, :active, .destination) .n {
+  fill: currentColor;
+}
 .map .here:is(:hover, :focus-visible) {
   color: var(--ink);
 }
