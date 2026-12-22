@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a1426" />
+    <title>Sammy Vallejo</title>
+    <meta
+      name="description"
+      content="Sammy Vallejo Chillagano studies physics and data science at the University of Buenos Aires. Research on polarimetric radar images, statistical physics and machine learning."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sammy Vallejo" />
+    <meta
+      property="og:description"
+      content="Physics, data and long runs. Buenos Aires."
+    />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- Sin defer: fija el idioma y la entrada antes de pintar la página. -->
+    <script src="./app.js"></script>
+    <script src="./map3d.js" defer></script>
+    <script src="./fotos.js" defer></script>
+    <script src="./gallery.js" defer></script>
+  </head>
+  <body>
+    <svg class="stars" viewBox="0 0 800 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g></g>
+      <g class="twinkle"></g>
+      <g class="twinkle"></g>
+      <g class="twinkle"></g>
+    </svg>
+
+    <header>
+      <a class="home-link" href="#">
+        <span data-en>← Back to map</span>
+        <span data-es>← Volver al mapa</span>
+      </a>
+      <div class="language" role="group" aria-label="Language / Idioma">
+        <button type="button" lang="en" aria-label="English">EN</button>
+        <button type="button" lang="es" aria-label="Español">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home">
+        <h1>Sammy <br />Vallejo</h1>
+        <p>
+          <span data-en>Physics, data and long runs. Buenos Aires.</span>
+          <span data-es>Física, datos y fondos largos. Buenos Aires.</span>
+        </p>
+        <!-- Mapa de púlsares de las Pioneer y las Voyager. Origen, el Sol: (252.5, 311.5). -->
+        <nav>
+          <svg class="map" viewBox="0 -40 880 700">
+            <image href="./assets/pulsar-map.svg" width="870" height="614" aria-hidden="true" />
+            <a href="#about" class="here">
+              <path class="hit" d="M252.5 311.5 540 132" />
+              <circle class="hit-sun" cx="252.5" cy="311.5" r="55" />
+              <path class="pointer" pathLength="1" d="M252.5 311.5 540 132" />
+              <g class="pulsar" transform="translate(252.5 311.5)">
+                <circle class="echo" r="10" />
+                <circle class="sun" r="7" />
+              </g>
+              <text x="552" y="137">
+                <tspan class="n">( 00 )</tspan>
+                <tspan data-en>About me</tspan>
+                <tspan data-es>Sobre mí</tspan>
+              </text>
+            </a>
+            <a href="#contact">
+              <path class="hit" d="M362 167 471 22" />
+              <path class="ray" d="M252.5 311.5 471 22" />
+              <g class="pulsar" transform="translate(471 22)">
+                <circle class="echo" r="10" />
+                <circle class="ring" r="10" />
+                <path d="M0-16V-10M0 10V16M-16 0H-10M10 0H16" />
+                <circle class="core" r="4.5" />
+              </g>
+              <text x="500" y="30">
+                <tspan class="n">( 03 )</tspan>
+                <tspan data-en>Contact</tspan>
+                <tspan data-es>Contacto</tspan>
+              </text>
+            </a>
+            <a href="#projects">
+              <path class="hit" d="M160 322 21 334" />
+              <path class="ray" d="M252.5 311.5 21 334" />
+              <g class="pulsar" transform="translate(21 334)">
+                <circle class="echo" r="10" />
+                <circle class="ring" r="10" />
+                <path d="M0-16V-10M0 10V16M-16 0H-10M10 0H16" />
+                <circle class="core" r="4.5" />
+              </g>
+              <text x="4" y="303">
+                <tspan class="n">( 01 )</tspan>
+                <tspan data-en>Projects</tspan>
+                <tspan data-es>Proyectos</tspan>
+              </text>
+            </a>
+            <a href="#outside">
+              <path class="hit" d="M342 456 431 600" />
+              <path class="ray" d="M252.5 311.5 431 600" />
+              <g class="pulsar" transform="translate(431 600)">
+                <circle class="echo" r="10" />
+                <circle class="ring" r="10" />
+                <path d="M0-16V-10M0 10V16M-16 0H-10M10 0H16" />
+                <circle class="core" r="4.5" />
+              </g>
+              <text x="460" y="608">
+                <tspan class="n">( 02 )</tspan>
+                <tspan data-en>Off the clock</tspan>
+                <tspan data-es>Fuera del labo</tspan>
+              </text>
+            </a>
+            <!-- Sobre la línea al centro de la galaxia: el video que explica el mapa. -->
+            <a class="what" href="https://www.youtube.com/watch?v=JCr7DTRX1UY">
+              <text x="856" y="298">
+                <tspan data-en>What is this map?</tspan>
+                <tspan data-es>¿Qué es este mapa?</tspan>
+              </text>
+            </a>
+            <circle class="traveler" r="6" />
+          </svg>
+        </nav>
+        <div class="actions">
+          <a class="cv" data-en href="./assets/Sammy-Vallejo-CV-EN.pdf" download>Download CV</a>
+          <a class="cv" data-es href="./assets/Sammy-Vallejo-CV-ES.pdf" download>Descargar CV</a>
+          <a class="icon" href="https://github.com/Sam-my16" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .9a11.36 11.36 0 0 0-3.59 22.14c.56.1.77-.25.77-.54v-2.12c-3.16.69-3.83-1.34-3.83-1.34-.51-1.31-1.26-1.66-1.26-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.53-2.52-.29-5.17-1.26-5.17-5.62 0-1.24.44-2.25 1.17-3.05-.12-.29-.5-1.45.11-3.01 0 0 .96-.31 3.13 1.16a10.8 10.8 0 0 1 5.68 0c2.17-1.47 3.12-1.16 3.12-1.16.62 1.56.23 2.72.12 3.01.73.8 1.17 1.81 1.17 3.05 0 4.37-2.66 5.33-5.2 5.61.41.35.77 1.04.77 2.11v3.13c0 .3.21.65.78.54A11.36 11.36 0 0 0 12 .9Z"
+              />
+            </svg>
+          </a>
+          <a class="icon" href="https://www.linkedin.com/in/sammy-vallejo/" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M2.6 1h18.8A1.6 1.6 0 0 1 23 2.6v18.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 21.4V2.6A1.6 1.6 0 0 1 2.6 1ZM4.3 9.3v10.5h3.3V9.3ZM5.95 4a1.92 1.92 0 1 0 0 3.84 1.92 1.92 0 1 0 0-3.84ZM10 9.3v10.5h3.28v-5.2c0-1.38.26-2.74 1.99-2.74 1.7 0 1.73 1.59 1.73 2.83v5.11h3.27v-5.75c0-2.82-.61-4.99-3.91-4.99-1.57 0-2.62.87-3.05 1.67h-.05V9.3Z"
+              />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="about" class="page" tabindex="-1" aria-labelledby="about-title">
+        <p class="number">
+          <span>( 00 )</span>
+          <span data-en>About</span>
+          <span data-es>Sobre mí</span>
+        </p>
+        <h2 id="about-title">
+          <span data-en>Hi, I’m Sammy</span>
+          <span data-es>Hola, soy Sammy</span>
+        </h2>
+        <div class="bio">
+          <p data-en>
+            I study physics and data science at the University of Buenos Aires. What began as a passion for particle physics and the universe turned into a fascination with emergent phenomena: electrons, neurons or people whose interactions lead to unexpected behavior. <a href="https://doi.org/10.1126/science.177.4047.393"><i>More is different</i></a>.
+          </p>
+          <p data-es>
+            Estudio Física y Ciencias de Datos en la UBA. Lo que empezó como una pasión por la física de partículas y el universo terminó en una fascinación por los fenómenos emergentes: electrones, neuronas o personas que, al interactuar, llevan a comportamientos inesperados. <a href="https://doi.org/10.1126/science.177.4047.393"><i>More is different</i></a>.
+          </p>
+          <p data-en>
+            Now I’m drawn to NeuroAI: using AI to understand cognitive processes in the brain, and using principles from neuroscience to build <strong>better</strong> and <strong>more interpretable</strong> AI systems.
+          </p>
+          <p data-es>
+            Hoy me interesa NeuroAI: usar la IA para entender los procesos cognitivos del cerebro, y usar principios de la neurociencia para construir sistemas de IA <strong>mejores</strong> y <strong>más interpretables</strong>.
+          </p>
+          <p data-en>
+            If you need the formal version, here’s <a href="./assets/Sammy-Vallejo-CV-EN.pdf">my CV</a>.
+          </p>
+          <p data-es>
+            Si necesitas la versión formal, aquí está <a href="./assets/Sammy-Vallejo-CV-ES.pdf">mi CV</a>.
+          </p>
+        </div>
+        <div class="block">
+          <h3>
+            <span data-en>What I’m into</span>
+            <span data-es>Lo que me interesa</span>
+          </h3>
+          <!-- La constelación del Cisne (Cygnus), con las posiciones reales de sus estrellas. -->
+          <svg class="graph" viewBox="0 0 444 444">
+            <path class="swan" d="M406 150C406 147 391 146 384 144C377 142 372 140 366 140C360 140 356 143 348 146C340 149 328 155 318 158C308 161 297 165 286 166C275 167 262 167 252 164C242 161 232 158 224 150C216 142 212 129 204 118C196 107 189 95 178 84C167 73 153 60 140 50C127 40 111 29 98 22C85 15 71 8 62 6C53 4 46 7 44 10C42 13 53 21 52 24C51 27 40 25 38 28C36 31 37 37 40 40C43 43 54 45 56 48C58 51 49 54 50 58C51 62 55 67 60 70C65 73 76 75 80 78C84 81 79 86 82 90C85 94 94 95 100 100C106 105 115 113 120 122C125 131 127 142 128 152C129 162 130 175 126 184C122 193 114 200 106 204C98 208 86 205 76 208C66 211 54 217 46 222C38 227 30 236 30 240C30 244 46 242 48 244C50 246 41 252 44 254C47 256 60 253 64 254C68 255 61 262 66 262C71 262 85 258 96 256C107 254 121 251 130 252C139 253 146 255 152 262C158 269 164 283 168 294C172 305 173 317 174 328C175 339 171 352 172 358C173 364 179 361 180 366C181 371 177 383 178 388C179 393 186 390 188 394C190 398 188 408 190 412C192 416 198 415 202 418C206 421 208 431 212 430C216 429 221 420 224 412C227 404 230 392 232 380C234 368 237 353 238 340C239 327 237 313 236 300C235 287 229 274 230 262C231 250 236 236 244 226C252 216 265 209 276 202C287 195 301 191 312 186C323 181 333 176 342 172C351 168 359 166 366 164C373 162 377 162 384 160C391 158 406 153 406 150Z" />
+            <path d="M89 231L165 222M165 222L251 191M251 191L364 158M165 222L144 118M144 118L74 59M74 59L60 28M165 222L205 313M205 313L207 401" />
+            <g>
+              <circle cx="89" cy="231" r="6.3" />
+              <path d="M76 231h26M89 218v26" />
+            </g>
+            <g class="center">
+              <circle cx="165" cy="222" r="9" />
+              <path d="M147 222h36M165 204v36" />
+            </g>
+            <g>
+              <circle cx="144" cy="118" r="4.7" />
+              <path d="M135 118h18M144 109v18" />
+            </g>
+            <g>
+              <circle cx="205" cy="313" r="5.1" />
+              <path d="M195 313h20M205 303v20" />
+            </g>
+            <g>
+              <circle cx="251" cy="191" r="4.4" />
+              <path d="M242 191h18M251 182v18" />
+            </g>
+            <g>
+              <circle cx="364" cy="158" r="4.5" />
+              <path d="M355 158h18M364 149v18" />
+            </g>
+            <g>
+              <circle cx="74" cy="59" r="3" />
+              <path d="M68 59h12M74 53v12" />
+            </g>
+            <g>
+              <circle cx="60" cy="28" r="3" />
+              <path d="M54 28h12M60 22v12" />
+            </g>
+            <g>
+              <circle cx="207" cy="401" r="3" />
+              <path d="M201 401h12M207 395v12" />
+            </g>
+            <text class="start" x="8" y="200">
+              <tspan data-en>Complex systems</tspan>
+              <tspan data-es>Sistemas complejos</tspan>
+            </text>
+            <text class="start" x="160" y="120">
+              <tspan data-en>Computational neuroscience</tspan>
+              <tspan data-es>Neurociencia computacional</tspan>
+            </text>
+            <text class="center start" x="183" y="256">
+              <tspan data-en>Statistical physics</tspan>
+              <tspan data-es>Física estadística</tspan>
+            </text>
+            <text class="start" x="221" y="321">
+              <tspan data-en>Condensed matter</tspan>
+              <tspan data-es>Materia condensada</tspan>
+            </text>
+            <text class="start" x="261" y="230">Deep learning</text>
+            <text class="end" x="414" y="194">
+              <tspan data-en>AI safety</tspan>
+              <tspan data-es>Seguridad en IA</tspan>
+            </text>
+            <text class="name start" x="2" y="434">Cygnus</text>
+          </svg>
+        </div>
+        <div class="block ruled">
+          <h3>
+            <span data-en>Tools</span>
+            <span data-es>Herramientas</span>
+          </h3>
+          <dl>
+            <dt>
+              <span data-en>Code</span>
+              <span data-es>Código</span>
+            </dt>
+            <dd>
+              Python, PyTorch, NumPy, SciPy, Numba
+            </dd>
+            <dt>
+              <span data-en>Languages</span>
+              <span data-es>Idiomas</span>
+            </dt>
+            <dd>
+              <span data-en>Spanish, English (C1), French (A2)</span>
+              <span data-es>Español, inglés (C1), francés (A2)</span>
+            </dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="projects" class="page" tabindex="-1" aria-labelledby="projects-title">
+        <p class="number">
+          <span>( 01 )</span>
+        </p>
+        <h2 id="projects-title">
+          <span data-en>Projects</span>
+          <span data-es>Proyectos</span>
+        </h2>
+        <p data-en>
+          This is what I’m working on now:
+        </p>
+        <p data-es>
+          Actualmente tengo el foco puesto en:
+        </p>
+        <h3>
+          <span data-en>My thesis</span>
+          <span data-es>Mi tesis</span>
+        </h3>
+        <p data-en>
+          Argentina has its own radar satellites, the SAOCOM. They can see through clouds and in the dark, even in the most remote areas. The challenge is turning those images into useful information. I use <strong>physics-guided deep learning</strong> to do just that, because I believe that understanding our own territory is also a form of sovereignty.
+        </p>
+        <p data-es>
+          Argentina tiene sus propios satélites de radar, los SAOCOM. Pueden ver a través de las nubes y en la oscuridad, incluso en las zonas más remotas. El desafío es convertir esas imágenes en información útil. Para eso uso <strong>deep learning guiado por la física</strong>, porque creo que entender nuestro propio territorio también es una forma de soberanía.
+        </p>
+        <div class="aside">
+        <p data-en>
+          When something makes my day harder, I try to solve it with code and AI. Here’s what survived. I hope it’s useful to someone else too.
+        </p>
+        <p data-es>
+          Cuando algo me complica el día, trato de resolverlo con código y con IA. Aquí está lo que sobrevivió. Espero que a alguien más le sirva también.
+        </p>
+        </div>
+        <h3><a href="https://github.com/Sam-my16/research-core">Research Core</a></h3>
+        <p data-en>
+          Rules and tools for doing research with AI agents. To cut down on hallucinations, a script checks every quote against the original paper. It also helps turn papers into slides that are easier to follow.
+        </p>
+        <p data-es>
+          Reglas y herramientas para investigar con agentes de IA. Para reducir las alucinaciones, un script compara cada cita con el paper original. También ayuda a convertir papers en diapositivas para entenderlos mejor.
+        </p>
+        <h3><a href="https://github.com/Sam-my16/garmin-coach">Garmin Coach</a></h3>
+        <p data-en>
+          Garmin already had all my data; I needed a way to make sense of it. Now I message an agent on Telegram that analyzes and compares my workouts, and makes suggestions based on my HRV, my sleep and the weather to help me avoid injuries.
+        </p>
+        <p data-es>
+          Garmin ya tenía todos mis datos; me faltaba una forma de entenderlos. Ahora le escribo por Telegram a un agente que analiza y compara mis entrenamientos, y me da sugerencias según mi HRV, el sueño y el clima para ayudarme a evitar lesiones.
+        </p>
+        <h3><a href="https://github.com/Sam-my16/link-journal">Link Journal</a></h3>
+        <p data-en>
+          I used to save links and, weeks later, have no idea why. Now each one keeps an AI summary and a note on why it mattered to me.
+        </p>
+        <p data-es>
+          Guardaba links y a las semanas no sabía para qué. Ahora cada uno queda con un resumen hecho por IA y una nota de por qué me importó.
+        </p>
+        <h3><a href="https://github.com/Sam-my16/Libros">Libros</a></h3>
+        <p data-en>
+          I love reading, but some books aren’t available in my language, or only exist as a scanned PDF that’s hard to read. Now I can translate them into any language I want and have them as an EPUB or PDF.
+        </p>
+        <p data-es>
+          Leer me apasiona, pero hay libros que no están en mi idioma o que solo se consiguen en un PDF escaneado, difícil de leer. Ahora puedo traducirlos al idioma que quiera y tenerlos en EPUB o PDF.
+        </p>
+      </section>
+
+      <section id="outside" class="page" tabindex="-1" aria-labelledby="outside-title">
+        <p class="number">
+          <span>( 02 )</span>
+        </p>
+        <h2 id="outside-title">
+          <span data-en>Off the clock</span>
+          <span data-es>Fuera del labo</span>
+        </h2>
+        <div class="gallery">
+          <div class="tabs" role="group" aria-label="Galería / Gallery">
+            <button type="button" data-group="divulgacion">
+              <span data-en>Outreach</span>
+              <span data-es>Divulgación</span>
+            </button>
+            <button type="button" data-group="veganismo">
+              <span data-en>Veganism</span>
+              <span data-es>Veganismo</span>
+            </button>
+            <button type="button" data-group="arte">
+              <span data-en>Art</span>
+              <span data-es>Arte</span>
+            </button>
+          </div>
+          <div class="stage">
+            <div class="orbit">
+              <div class="orbit-path"></div>
+            </div>
+          </div>
+          <div class="controls">
+            <button type="button" class="previous" aria-label="Foto anterior / Previous photo">←</button>
+            <button type="button" class="next" aria-label="Foto siguiente / Next photo">→</button>
+          </div>
+          <div class="group-text" data-group="divulgacion">
+            <p data-en>
+              I’m always looking for ways to get the next generation excited about science, from guiding visitors at my university’s Physics Week to grading exams for the Metropolitan Physics Olympiad.
+            </p>
+            <p data-es>
+              Siempre busco formas de acercar la ciencia a las nuevas generaciones, desde guiar a visitantes en la Semana de la Física de mi universidad hasta corregir exámenes de la Olimpíada Metropolitana de Física.
+            </p>
+            <p data-en>
+              At Argentina’s National Atomic Energy Commission (CNEA), I studied percolation in manganites through electrical noise. Together with Nahobe Ibarra, an audiovisual arts student at UNA, we tried to explain it in <a href="https://vimeo.com/1226073869">this six-minute video</a> (in Spanish).
+            </p>
+            <p data-es>
+              En la Comisión Nacional de Energía Atómica (CNEA) estudié la percolación en manganitas a través del ruido eléctrico. Junto con Nahobe Ibarra, estudiante de Artes Audiovisuales en la UNA, intentamos explicarlo en <a href="https://vimeo.com/1226073869">este video</a> de seis minutos.
+            </p>
+          </div>
+          <div class="group-text" data-group="veganismo" hidden>
+            <p data-en>I’m vegan for the animals. I volunteer with Voicot, an Argentine art movement for animal liberation. We put up posters and stickers all over the city to raise awareness about veganism.</p>
+            <p data-en>I believe all animals deserve the same respect. That’s why I help rescued animals and hand out vegan meals to people experiencing homelessness.</p>
+            <p data-en>The only way forward is together.</p>
+            <p data-es>Soy veganx por los animales. Participo en las pegatinas de Voicot, un movimiento artístico por la liberación animal. Ponemos carteles y stickers por toda la ciudad para generar conciencia sobre el veganismo.</p>
+            <p data-es>Creo que todos los animales merecemos el mismo respeto. Por eso ayudo a animales rescatados y reparto viandas veganas a personas en situación de calle.</p>
+            <p data-es>La salida es colectiva.</p>
+          </div>
+          <div class="group-text" data-group="arte" hidden>
+            <p data-en>Freezing moments in time. All the photos in this section are my own.</p>
+            <p data-es>Me gusta congelar instantes. Todas las fotos de esta sección son mías.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="page" tabindex="-1" aria-labelledby="contact-title">
+        <p class="number">
+          <span>( 03 )</span>
+          <span data-en>Contact</span>
+          <span data-es>Contacto</span>
+        </p>
+        <h2 id="contact-title">
+          <span data-en>Let’s talk!</span>
+          <span data-es>¡Hablemos!</span>
+        </h2>
+        <p data-en>
+          I’m open to research collaborations, especially in AI for science and mechanistic interpretability. I love connecting with people, so don’t hesitate to reach out!
+        </p>
+        <p data-es>
+          Estoy abiertx a colaboraciones de investigación, sobre todo en IA para la ciencia y <i lang="en">mechanistic interpretability</i>. Me encanta conectar con la gente, ¡así que no dudes en escribirme!
+        </p>
+        <p class="contact-links">
+          <a href="mailto:svallejo1201@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 4.5h20v15H2ZM2 5.5l10 8 10-8" />
+            </svg>
+            <span>svallejo1201@gmail.com</span>
+          </a>
+          <a href="https://github.com/Sam-my16">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .9a11.36 11.36 0 0 0-3.59 22.14c.56.1.77-.25.77-.54v-2.12c-3.16.69-3.83-1.34-3.83-1.34-.51-1.31-1.26-1.66-1.26-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.53-2.52-.29-5.17-1.26-5.17-5.62 0-1.24.44-2.25 1.17-3.05-.12-.29-.5-1.45.11-3.01 0 0 .96-.31 3.13 1.16a10.8 10.8 0 0 1 5.68 0c2.17-1.47 3.12-1.16 3.12-1.16.62 1.56.23 2.72.12 3.01.73.8 1.17 1.81 1.17 3.05 0 4.37-2.66 5.33-5.2 5.61.41.35.77 1.04.77 2.11v3.13c0 .3.21.65.78.54A11.36 11.36 0 0 0 12 .9Z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/sammy-vallejo/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M2.6 1h18.8A1.6 1.6 0 0 1 23 2.6v18.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 21.4V2.6A1.6 1.6 0 0 1 2.6 1ZM4.3 9.3v10.5h3.3V9.3ZM5.95 4a1.92 1.92 0 1 0 0 3.84 1.92 1.92 0 1 0 0-3.84ZM10 9.3v10.5h3.28v-5.2c0-1.38.26-2.74 1.99-2.74 1.7 0 1.73 1.59 1.73 2.83v5.11h3.27v-5.75c0-2.82-.61-4.99-3.91-4.99-1.57 0-2.62.87-3.05 1.67h-.05V9.3Z"
+              />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <dialog class="viewer" aria-label="Foto / Photo">
+      <img alt="" draggable="false" />
+      <div class="viewer-controls">
+        <button type="button" class="previous" aria-label="Foto anterior / Previous photo">←</button>
+        <button type="button" class="next" aria-label="Foto siguiente / Next photo">→</button>
+      </div>
+      <button type="button" class="close" aria-label="Cerrar / Close">×</button>
+    </dialog>
+  </body>
+</html>

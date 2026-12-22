@@ -1,0 +1,841 @@
+@font-face {
+  font-family: "B612";
+  src: url("./assets/fonts/b612-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612";
+  src: url("./assets/fonts/b612-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --sky: #0a1426;
+  --ink: #f2f5fc;
+  --dust: #b8c5dc;
+  --amber: #ffb44c; /* el Sol y lo interactivo */
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+  background: var(--sky);
+  color: var(--ink);
+  font: 400 15px/1.75 "B612", Verdana, sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Idioma */
+html:lang(en) [data-es],
+html:lang(es) [data-en] {
+  display: none !important;
+}
+
+/* Vistas: el hash elige la sección; sin hash se ve el mapa. */
+.page,
+main:has(.page:target) #home,
+body:not(:has(.page:target)) .home-link {
+  display: none;
+}
+.page:target {
+  display: block;
+  outline: none;
+  scroll-margin-top: 100vh; /* conserva visible el encabezado */
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Al entrar, la sección termina de acercarse; al volver, el mapa se aleja. */
+  .page:target {
+    animation: enter 0.22s ease-out;
+  }
+  .returning #home {
+    animation: enter 0.22s ease-out;
+    --from: 1.06;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: scale(var(--from, 0.97));
+  }
+}
+
+/* Enlaces */
+a {
+  color: inherit;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 5px;
+}
+a:hover,
+button:hover {
+  color: var(--amber);
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+/* Encabezado */
+header {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  font-size: 14px;
+}
+header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.language {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+}
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dust);
+  font: inherit;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  color: var(--amber);
+}
+
+/* Portada */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+#home {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+#home h1 {
+  margin-top: auto;
+}
+h1 br {
+  display: none;
+}
+#home > :is(h1, p) {
+  align-self: flex-start; /* sin tapar el mapa */
+}
+h1 {
+  font-size: clamp(31px, 5vw, 43px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+#home p {
+  color: var(--dust);
+}
+.map {
+  display: block;
+  width: min(100%, 760px, max(300px, calc((100svh - 300px) * 1.257)));
+  margin: 16px auto 0;
+  overflow: visible;
+}
+.ray,
+.hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.hit {
+  stroke-width: 110;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+.map {
+  cursor: grab;
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+.map:active {
+  cursor: grabbing;
+}
+@media (max-height: 560px) {
+  .map {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+.plaque {
+  transform-origin: 252.5px 311.5px;
+  fill: none;
+  stroke: var(--ink);
+  pointer-events: none;
+}
+.plaque * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1;
+}
+.hit-sun {
+  fill: transparent;
+}
+.here {
+  color: var(--amber);
+}
+.here .hit {
+  stroke-width: 60;
+}
+.pointer {
+  stroke: currentColor;
+  stroke-width: 1.35;
+}
+.sun {
+  fill: currentColor;
+  stroke: var(--sky);
+  stroke-width: 2.4;
+}
+.pulsar {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.pulsar .ring {
+  fill: var(--sky);
+}
+.pulsar .core {
+  fill: currentColor;
+  stroke: none;
+}
+.map text {
+  fill: currentColor;
+  font-size: 20px;
+}
+.map .n {
+  fill: var(--dust);
+  font-size: 0.8em;
+}
+.map a:is(:hover, :focus-visible) {
+  color: var(--amber);
+}
+.map .here:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+.map a:is(:hover, :focus-visible) .ray {
+  stroke: currentColor;
+}
+@media (max-width: 600px) {
+  .map text {
+    font-size: 34px;
+  }
+  a:is([href="#contact"], [href="#outside"]) text {
+    transform: translateX(8px);
+  }
+  a[href="#projects"] text {
+    transform: translateX(-36px);
+  }
+  .pulsar > * {
+    scale: 1.5;
+  }
+}
+
+/* Video que explica el mapa */
+.map .what text {
+  fill: var(--dust);
+  stroke: transparent;
+  stroke-width: 24px;
+  pointer-events: all;
+  font-size: 18px;
+  text-anchor: end;
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 5px;
+}
+.map .what:is(:hover, :focus-visible) text {
+  fill: var(--amber);
+}
+@media (max-width: 600px) {
+  .map .what text {
+    font-size: 28px;
+  }
+}
+
+/* Botones al pie de la portada */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 16px 0 24px;
+}
+.actions a {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  background: #0e1d35b3;
+  text-decoration: none;
+}
+.actions a:is(:hover, :focus-visible) {
+  background: #ffb44c12;
+}
+.actions .cv {
+  min-width: 164px;
+  min-height: 52px;
+  margin-right: 5px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.actions .icon {
+  width: 44px;
+  height: 44px;
+}
+.actions svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Viaje del Sol al púlsar elegido (app.js) */
+.traveler {
+  fill: var(--amber);
+  opacity: 0;
+  pointer-events: none;
+}
+.map a :is(text, .pulsar, .pointer),
+#home > :is(h1, p, .actions) {
+  transition: opacity 0.15s;
+}
+.flying {
+  overflow: hidden;
+}
+.flying .map {
+  pointer-events: none;
+}
+.flying .map a text,
+.flying .map a:not(.destination, .here) .pulsar,
+.flying .map a:not(.destination) .pointer,
+.flying #home > :is(h1, p, .actions) {
+  opacity: 0;
+}
+.map .destination {
+  color: var(--amber);
+}
+.map .destination .ray {
+  stroke: currentColor;
+}
+
+/* Cielo: estrellas que titilan y púlsares que laten */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 70% at 86% 18%, #1a3455b3, transparent 84%),
+    radial-gradient(ellipse 61% 70% at 12% 91%, #22284a99, transparent 90%),
+    linear-gradient(155deg, #091328, #0c192e 46%, #070e1d);
+}
+/* Detrás del texto, las estrellas se atenúan. */
+body:has(.page:target) .stars g {
+  filter: opacity(0.35);
+}
+.echo {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .twinkle {
+    animation: twinkle 5.6s ease-in-out infinite alternate;
+  }
+  .twinkle:nth-child(2) {
+    animation-duration: 4.3s;
+    animation-delay: -3s;
+  }
+  .twinkle:nth-child(3) {
+    animation-duration: 6.8s;
+    animation-delay: -5s;
+  }
+  .echo {
+    animation: echo 2.4s ease-out infinite;
+  }
+  a[href="#projects"] .echo {
+    animation-duration: 3.4s;
+  }
+  .here .echo {
+    animation-duration: 3.8s;
+  }
+  a[href="#outside"] .echo {
+    animation-duration: 2.9s;
+  }
+}
+/* Entrada: solo al abrir la página en el mapa. Todo crece desde el Sol. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro .stars,
+  .intro #home > :is(h1, p) {
+    animation: appear 0.6s ease-out backwards;
+  }
+  .intro .sun {
+    animation: ignite 0.4s 0.15s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
+  }
+  .intro .map .plaque {
+    animation: ignite 0.9s 0.2s cubic-bezier(0.3, 0.3, 0.3, 1) backwards;
+  }
+  .intro .pointer {
+    stroke-dasharray: 1;
+    animation: draw 0.45s 0.3s ease-out backwards;
+  }
+  .intro .map text {
+    animation: appear 0.3s 0.65s ease-out backwards;
+  }
+  .intro .pulsar > :not(.echo, .sun) {
+    animation: ignite 0.35s 0.6s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
+  }
+  .intro .echo {
+    animation-delay: 1.2s;
+  }
+  .intro :is(header, .actions) {
+    animation: appear 0.4s 0.9s ease-out backwards;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ignite {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.48;
+  }
+}
+@keyframes echo {
+  from {
+    opacity: 0.73;
+    transform: scale(0.92);
+  }
+  66%,
+  to {
+    opacity: 0;
+    transform: scale(2.25);
+  }
+}
+
+/* Secciones */
+.page {
+  max-width: 36em;
+  padding: clamp(24px, 8vh, 80px) 0 48px;
+}
+h2 {
+  font-size: clamp(22px, 3.4vw, 28px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h3 {
+  margin-top: 36px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.page p {
+  margin-top: 20px;
+}
+.page h3 + p,
+.page h3 + p + p {
+  margin-top: 6px;
+}
+/* Numeración de las secciones */
+.page .number {
+  display: flex;
+  gap: 1.2em;
+  margin: 0 0 10px;
+  color: var(--dust);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Sobre mí: presentación e intereses; herramientas debajo */
+#about {
+  max-width: none;
+}
+.bio {
+  max-width: 36em;
+}
+#about h3 {
+  margin: 0 0 16px;
+  color: var(--dust);
+  font-size: 0.8em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.block {
+  margin-top: 48px;
+}
+.ruled {
+  padding-top: 20px;
+  border-top: 1px solid #b8c5dc40;
+}
+.graph {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+}
+.graph path {
+  fill: none;
+  stroke: var(--dust);
+  stroke-width: 1.2;
+}
+.graph .swan {
+  fill: #6f97ec24;
+  stroke: none;
+}
+.graph circle {
+  fill: var(--ink);
+}
+.graph text {
+  fill: var(--ink);
+  font-size: 16px;
+  text-anchor: middle;
+  stroke: var(--sky);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.graph .start {
+  text-anchor: start;
+}
+.graph .end {
+  text-anchor: end;
+}
+.graph .center,
+.graph .center circle {
+  fill: var(--amber);
+}
+.graph .center path {
+  stroke: var(--amber);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .graph g.center {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: star 1.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes star {
+  from {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+.graph .name {
+  fill: var(--dust);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.block dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 24px;
+  margin: 0;
+}
+.block dt {
+  color: var(--dust);
+}
+.block dd {
+  margin: 0;
+}
+@media (min-width: 640px) {
+  /* El cisne va a la derecha del título y del texto, para no sumar alto */
+  #about:target {
+    display: grid;
+    grid-template: auto auto auto 1fr / minmax(0, 1fr) minmax(270px, 38%);
+    column-gap: 32px;
+  }
+  #about > .number {
+    grid-area: 1 / 1;
+  }
+  #about > h2 {
+    grid-area: 2 / 1;
+  }
+  #about .bio {
+    grid-area: 3 / 1;
+  }
+  #about .bio + .block {
+    grid-area: 1 / 2 / 5;
+    margin: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .graph text {
+    font-size: 18px;
+  }
+}
+@media (min-width: 900px) {
+  /* Texto angosto; el cisne, centrado en lo que queda hasta el borde */
+  #about:target {
+    grid-template-columns: 460px minmax(0, 1fr);
+    column-gap: 24px;
+    margin-right: calc(-1 * max(0px, 50vw - 550px));
+  }
+  #about .bio + .block {
+    place-self: center;
+    width: min(100%, 400px);
+    padding-bottom: 36px; /* compensa el rótulo: el cisne queda al medio */
+  }
+}
+.contact-links {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  text-decoration: none;
+}
+.contact-links svg {
+  width: 24px;
+  height: 24px;
+}
+.contact-links span {
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 5px;
+}
+
+/* Galería 3D de "Fuera del labo" (gallery.js y fotos.js) */
+#outside {
+  max-width: none;
+}
+#outside p {
+  max-width: 36em;
+}
+.gallery {
+  --card: clamp(150px, 24vw, 210px);
+  margin: 16px 0 48px;
+}
+.gallery .tabs {
+  display: flex;
+  gap: 8px 24px;
+}
+.stage {
+  position: relative;
+  height: calc(var(--card) * 1.25 + 100px);
+  margin: 0 -24px;
+  overflow: hidden;
+  perspective: 900px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+.orbit > * {
+  position: absolute;
+}
+.orbit-path {
+  pointer-events: none;
+  border: 1px solid #b8c5dc55;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(90deg);
+}
+.frame {
+  width: var(--card);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #b8c5dc66;
+  border-radius: 4px;
+  background: #1b3052;
+  cursor: inherit;
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery :is(.stage, .controls)[hidden] {
+  display: none;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(120px, 40vw, 380px);
+}
+.viewer {
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: center;
+}
+.viewer::backdrop {
+  background: #050b17e6;
+}
+.viewer img {
+  display: block;
+  max-width: 94vw;
+  max-height: 80dvh;
+  margin: 0 auto;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: pointer;
+}
+.viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 72px;
+}
+.viewer.single :is(.previous, .next) {
+  visibility: hidden;
+}
+.viewer button {
+  color: var(--ink);
+}
+.viewer .close {
+  font-size: 26px;
+}
+
+/* Compu: todo más grande, y el mapa sube al lado del título */
+@media (min-width: 900px) {
+  body {
+    max-width: 1100px;
+    font-size: 18px;
+  }
+  header {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 55px;
+  }
+  /* Portada: nombre y botones a la izquierda, mapa centrado en el resto */
+  #home {
+    --side: max(0px, 50vw - 550px);
+    display: grid;
+    grid-template: 1fr auto auto 1fr auto / 310px minmax(0, 1fr);
+    column-gap: 24px;
+    margin: 0 calc(-1 * var(--side));
+    padding-left: max(0px, var(--side) - 72px);
+  }
+  #home h1 {
+    grid-area: 2 / 1;
+    margin: 0;
+    line-height: 1.1;
+  }
+  h1 br {
+    display: inline;
+  }
+  #home > p {
+    grid-area: 3 / 1;
+    max-width: 290px;
+    margin-top: 14px;
+  }
+  #home nav {
+    grid-area: 1 / 2 / -1;
+    align-self: center;
+  }
+  #home .actions {
+    grid-area: 5 / 1;
+    justify-content: flex-start;
+  }
+  .map {
+    width: min(100%, 1000px, max(420px, calc((100svh - 100px) * 1.257)));
+    margin-top: 0;
+  }
+  .map text {
+    font-size: 27px;
+  }
+  .pulsar > * {
+    scale: 1.25;
+  }
+  .actions .cv {
+    min-width: 184px;
+    font-size: 15px;
+  }
+  .actions .icon {
+    width: 50px;
+    height: 50px;
+  }
+  .actions svg {
+    width: 23px;
+    height: 23px;
+  }
+  h2 {
+    font-size: 36px;
+  }
+  h3 {
+    font-size: 20px;
+  }
+  .gallery {
+    --card: 250px;
+  }
+}
+@media (min-width: 900px) and (min-height: 850px) {
+  .map text {
+    font-size: 22px;
+  }
+  .pulsar > * {
+    scale: 1;
+  }
+}
+
+.aside {
+  margin-top: 56px;
+  padding-top: 8px;
+  border-top: 1px solid #b8c5dc40;
+}
+
+@media print {
+  .stars {
+    display: none;
+  }
+  body {
+    background: none;
+    color: #000;
+  }
+}
