@@ -236,8 +236,9 @@ h1 {
 .map a:is(:hover, :focus-visible, :active, .destination) .n {
   fill: currentColor;
 }
-.map .here:is(:hover, :focus-visible) {
-  color: var(--ink);
+/* "Sobre mí" ya es naranja: al elegirlo, su línea se engrosa. */
+.map .here:is(:hover, :focus-visible, :active, .destination) .pointer {
+  stroke-width: 2.5;
 }
 .map a:is(:hover, :focus-visible) .ray {
   stroke: currentColor;
